@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="THILIX BriefReady — Premium freelancer workspace for analysing client requirements and generating project briefs. Understand. Clarify. Create." />
+  <title>THILIX BriefReady — Freelancer Workspace</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/clarification.css" />
+  <link rel="stylesheet" href="css/finalbrief.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#view-analysis">Skip to workspace</a>
+
+<div id="app">
+
+  <!-- ── Sidebar ─────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+
+    <!-- Branding -->
+    <div class="sidebar-brand">
+      <a href="#" class="brand-logo" onclick="UI.switchView('dashboard'); return false;" aria-label="BriefReady home">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="7" height="7" rx="1.5" fill="white" opacity="0.9"/>
+            <rect x="11" y="2" width="7" height="7" rx="1.5" fill="white" opacity="0.55"/>
+            <rect x="2" y="11" width="7" height="7" rx="1.5" fill="white" opacity="0.55"/>
+            <rect x="11" y="11" width="7" height="7" rx="1.5" fill="white" opacity="0.25"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">THILIX BriefReady</span>
+          <span class="brand-tagline">Understand. Clarify. Create.</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Workspace</div>
+
+      <button class="nav-item nav-item--active" data-view="dashboard" aria-current="page">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M1 2a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H2a1 1 0 01-1-1V2zm8 0a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1H10a1 1 0 01-1-1V2zM1 9a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H2a1 1 0 01-1-1V9zm8 2a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1H10a1 1 0 01-1-1v-3z"/>
+        </svg>
+        Dashboard
+      </button>
+
+      <button class="nav-item" data-view="analysis">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M14.5 3a.5.5 0 010 1H14v9a1 1 0 01-1 1H3a1 1 0 01-1-1V4h-.5a.5.5 0 010-1h12zM4 4v9h8V4H4zm3 2.5a.5.5 0 01.5-.5h1a.5.5 0 010 1h-1a.5.5 0 01-.5-.5zm-2 2a.5.5 0 01.5-.5h5a.5.5 0 010 1h-5a.5.5 0 01-.5-.5zm0 2a.5.5 0 01.5-.5h3a.5.5 0 010 1h-3a.5.5 0 01-.5-.5z"/>
+        </svg>
+        New Analysis
+      </button>
+
+      <div class="nav-section-label">Workflow</div>
+
+      <button class="nav-item" data-view="clarification">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M14 1a1 1 0 011 1v8a1 1 0 01-1 1H4.414A2 2 0 003 11.586l-2 2V2a1 1 0 011-1h12zM2 0a2 2 0 00-2 2v12.793a.5.5 0 00.854.353l2.853-2.853A1 1 0 014.414 12H14a2 2 0 002-2V2a2 2 0 00-2-2H2z"/>
+          <path d="M3 3.5a.5.5 0 01.5-.5h9a.5.5 0 010 1h-9a.5.5 0 01-.5-.5zM3 6a.5.5 0 01.5-.5h9a.5.5 0 010 1h-9A.5.5 0 013 6zm0 2.5a.5.5 0 01.5-.5h5a.5.5 0 010 1h-5a.5.5 0 01-.5-.5z"/>
+        </svg>
+        Clarification
+      </button>
+
+      <button class="nav-item" data-view="finalise">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M14.5 3a.5.5 0 01.5.5v9a.5.5 0 01-.5.5h-13a.5.5 0 01-.5-.5v-9a.5.5 0 01.5-.5h13zm-13-1A1.5 1.5 0 000 3.5v9A1.5 1.5 0 001.5 14h13a1.5 1.5 0 001.5-1.5v-9A1.5 1.5 0 0014.5 2h-13z"/>
+          <path d="M3 5.5a.5.5 0 01.5-.5h9a.5.5 0 010 1h-9a.5.5 0 01-.5-.5zM3 8a.5.5 0 01.5-.5h9a.5.5 0 010 1h-9A.5.5 0 013 8zm0 2.5a.5.5 0 01.5-.5h6a.5.5 0 010 1h-6a.5.5 0 01-.5-.5z"/>
+        </svg>
+        Finalise
+      </button>
+
+      <div class="nav-section-label">Account</div>
+
+      <button class="nav-item nav-item--disabled" data-view="settings" aria-disabled="true" title="Coming in Stage 3">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 01-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 01.872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 012.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 012.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 01.872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 01-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 01-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 110-5.86 2.929 2.929 0 010 5.858z"/>
+        </svg>
+        Settings
+        <span class="nav-badge">Soon</span>
+      </button>
+    </nav>
+
+    <!-- Profile -->
+    <div class="sidebar-profile">
+      <div class="profile-avatar" aria-hidden="true">F</div>
+      <div class="profile-info">
+        <div class="profile-name">Freelancer</div>
+        <div class="profile-role">Personal Workspace</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Sidebar overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebar-overlay" role="presentation"></div>
+
+  <!-- ── Main Content ──────────────────────────────────────────── -->
+  <main class="main-content" id="main-content">
+
+    <!-- ─── Dashboard View ─────────────────────────────────────── -->
+    <section class="view view--active" id="view-dashboard" aria-label="Dashboard">
+
+      <div class="dashboard-header">
+        <p class="dashboard-greeting">Welcome back</p>
+        <h1 class="dashboard-title">Your Freelancer Workspace</h1>
+        <p class="dashboard-subtitle">
+          Paste a client request, analyse it in seconds, and generate a structured project brief — before the work begins.
+        </p>
+      </div>
+
+      <div class="dashboard-body">
+
+        <p class="section-label">Get Started</p>
+
+        <div class="dashboard-cards">
+
+          <div class="dashboard-card">
+            <div class="card-icon-wrap card-icon-blue" aria-hidden="true">📋</div>
+            <h3>Analyse a Request</h3>
+            <p>Paste any client message and BriefReady will extract confirmed requirements, flag unclear items, and identify missing information.</p>
+            <button class="card-action" onclick="UI.switchView('analysis')">
+              Start analysis →
+            </button>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="card-icon-wrap card-icon-teal" aria-hidden="true">📄</div>
+            <h3>Generate a Brief</h3>
+            <p>Every analysis produces an editable initial project brief — structured, professional, and ready to review with your client.</p>
+            <button class="card-action" onclick="UI.switchView('analysis')">
+              Try it now →
+            </button>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="card-icon-wrap card-icon-amber" aria-hidden="true">🔍</div>
+            <h3>Spot the Gaps</h3>
+            <p>BriefReady flags vague language, conflicting statements, and missing details so nothing is assumed or left undefined.</p>
+            <button class="card-action" onclick="UI.switchView('analysis')">
+              See it in action →
+            </button>
+          </div>
+
+        </div>
+
+        <div class="how-it-works">
+          <p class="section-label">How it works</p>
+          <div class="steps-grid">
+            <div class="step-item">
+              <div class="step-number" aria-hidden="true">1</div>
+              <div class="step-text">
+                <h4>Paste the message</h4>
+                <p>Enter the client's original message exactly as received.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number" aria-hidden="true">2</div>
+              <div class="step-text">
+                <h4>Run the analysis</h4>
+                <p>The engine classifies every requirement in context.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number" aria-hidden="true">3</div>
+              <div class="step-text">
+                <h4>Review findings</h4>
+                <p>Confirmed, unclear, missing, and excluded — all separated.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number" aria-hidden="true">4</div>
+              <div class="step-text">
+                <h4>Clarify gaps</h4>
+                <p>Answer targeted questions to resolve unclear and missing items.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number" aria-hidden="true">5</div>
+              <div class="step-text">
+                <h4>Finalise the brief</h4>
+                <p>Generate, review, and export the complete project brief.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── Analysis View ───────────────────────────────────────── -->
+    <section class="view" id="view-analysis" aria-label="Analysis workspace">
+
+      <!-- Topbar -->
+      <div class="workspace-topbar">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open sidebar" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M2 2.5a.5.5 0 01.5-.5h11a.5.5 0 010 1h-11a.5.5 0 01-.5-.5zm0 4a.5.5 0 01.5-.5h11a.5.5 0 010 1h-11a.5.5 0 01-.5-.5zm0 4a.5.5 0 01.5-.5h11a.5.5 0 010 1h-11a.5.5 0 01-.5-.5z"/>
+          </svg>
+        </button>
+        <span class="topbar-title">Analysis Workspace</span>
+        <div class="topbar-right">
+          <span id="domain-badge" class="domain-badge-inline" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- Split workspace -->
+      <div class="workspace-split">
+
+        <!-- LEFT: Input Panel -->
+        <div class="panel-left" role="region" aria-label="Client request input">
+
+          <div class="panel-header">
+            <span class="panel-title">Client Request</span>
+            <div class="panel-actions">
+              <div class="example-selector-wrapper">
+                <button class="btn btn-sm btn-secondary" id="btn-example" aria-label="Load example request" aria-haspopup="listbox">
+                  Load Example
+                </button>
+                <select id="example-select" aria-label="Select an example" title="Select an example request">
+                  <option value="">— Select an example —</option>
+                  <option value="website">Test 1: Bakery Website</option>
+                  <option value="portfolio">Test 2: Portfolio Website</option>
+                  <option value="mobile_app">Test 3: Food Delivery App</option>
+                  <option value="logo">Test 4: Logo Design</option>
+                  <option value="video">Test 5: Video Editing</option>
+                  <option value="negation">Test 6: Negation / Exclusions</option>
+                  <option value="contradiction">Test 7: Contradiction</option>
+                  <option value="vague">Test 8: Vague Input</option>
+                  <option value="data">Custom: Data Analysis</option>
+                  <option value="presentation">Custom: Pitch Deck</option>
+                  <option value="marketing">Custom: Digital Marketing</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-area">
+            <textarea
+              class="client-textarea"
+              id="client-input"
+              placeholder="Paste the client's message here. For example:&#10;&#10;'We need a five-page portfolio website with a contact form and a gallery. The design should be modern and clean. Budget is ₹30,000. Deliver by March 10. No blog section required.'&#10;&#10;Press Ctrl+Enter to analyse."
+              aria-label="Client request text"
+              autocomplete="off"
+              spellcheck="true"
+            ></textarea>
+
+            <div class="input-meta">
+              <span class="char-counter" id="char-counter" aria-live="polite" aria-atomic="true">0 characters</span>
+              <span class="input-hint">Ctrl+Enter to analyse</span>
+            </div>
+
+            <div class="input-controls">
+              <button class="btn-analyse" id="btn-analyse" aria-label="Run requirement analysis">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M11.742 10.344a6.5 6.5 0 10-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 001.415-1.414l-3.85-3.85a1.007 1.007 0 00-.115-.099zm-5.242 1.656a5.5 5.5 0 110-11 5.5 5.5 0 010 11z"/>
+                </svg>
+                Analyse Request
+              </button>
+
+              <button class="btn btn-sm btn-ghost" id="btn-clear" aria-label="Clear the input area">
+                Clear
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Results Panel -->
+        <div class="panel-right" role="region" aria-label="Analysis results" aria-live="polite">
+
+          <div class="panel-header">
+            <span class="panel-title">Analysis Results</span>
+            <div id="summary-bar" class="summary-bar" aria-label="Analysis summary"></div>
+          </div>
+
+          <div class="results-panel" id="results-panel">
+
+            <!-- Empty state -->
+            <div class="empty-state" id="empty-state" role="status">
+              <div class="empty-state-icon" aria-hidden="true">📋</div>
+              <h2 class="empty-state-title">No analysis yet</h2>
+              <p class="empty-state-text">
+                Paste a client request on the left and click <strong>Analyse Request</strong> to get started.
+              </p>
+              <ul class="empty-feature-list" aria-label="Analysis features">
+                <li>Extracts confirmed requirements</li>
+                <li>Flags unclear and vague items</li>
+                <li>Identifies missing information</li>
+                <li>Detects explicit exclusions</li>
+                <li>Traces original client quotes</li>
+                <li>Generates an editable brief</li>
+              </ul>
+            </div>
+
+            <!-- Loading state -->
+            <div class="loading-state" id="loading-state" role="status" aria-label="Analysing request">
+              <div class="loading-spinner" aria-hidden="true"></div>
+              <p class="loading-text">Analysing request…</p>
+              <div class="loading-steps" aria-hidden="true">
+                <div class="loading-step">Processing text segments</div>
+                <div class="loading-step">Identifying project domain</div>
+                <div class="loading-step">Classifying requirements</div>
+                <div class="loading-step">Generating brief</div>
+              </div>
+            </div>
+
+            <!-- Analysis output (injected by ui.js) -->
+            <div id="analysis-output" aria-live="polite"></div>
+
+            <!-- Hidden elements used by JS (now rendered inline) -->
+            <div id="vague-warning" style="display:none;" role="alert"></div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── Clarification View (Stage 2) ───────────────────────── -->
+    <section class="view" id="view-clarification" aria-label="Clarification workspace">
+      <!-- Content is injected by ClarificationUI.init() -->
+      <div class="clar-topbar">
+        <span class="topbar-title">Clarification Workspace</span>
+      </div>
+      <div class="clar-empty-state">
+        <div class="clar-empty-icon">💬</div>
+        <h2 class="clar-empty-title">No analysis to clarify</h2>
+        <p class="clar-empty-text">Run a Stage 1 analysis first, then return here to start the clarification workflow.</p>
+        <button class="btn btn-primary" onclick="UI.switchView('analysis')">Go to Analysis</button>
+      </div>
+    </section>
+
+    <!-- ─── Finalise View (Stage 3) ────────────────────────────── -->
+    <section class="view" id="view-finalise" aria-label="Final brief">
+      <!-- Content is injected by FinalBriefUI.init() -->
+      <div class="finalbrief-topbar">
+        <span class="topbar-title">Final Brief</span>
+      </div>
+      <div class="clar-empty-state">
+        <div class="clar-empty-icon">📄</div>
+        <h2 class="clar-empty-title">No analysis to finalise</h2>
+        <p class="clar-empty-text">Complete Stage 1 analysis and Stage 2 clarification before generating the final brief.</p>
+        <button class="btn btn-primary" onclick="UI.switchView('analysis')">Go to Analysis</button>
+      </div>
+    </section>
+
+    <!-- ─── Projects Placeholder ────────────────────────────────── -->
+    <section class="view" id="view-projects" aria-label="My Projects">
+      <div class="placeholder-view">
+        <div class="placeholder-icon" aria-hidden="true">📁</div>
+        <h2>My Projects</h2>
+        <p>Save and manage your analysed project briefs. Coming soon.</p>
+        <span class="stage-badge">Future Feature</span>
+      </div>
+    </section>
+
+    <!-- ─── Settings Placeholder ────────────────────────────────── -->
+    <section class="view" id="view-settings" aria-label="Settings">
+      <div class="placeholder-view">
+        <div class="placeholder-icon" aria-hidden="true">⚙</div>
+        <h2>Settings</h2>
+        <p>Configure your workspace preferences and profile. Coming soon.</p>
+        <span class="stage-badge">Future Feature</span>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<!-- ── Scripts (order matters — dependencies first) ─────────── -->
+<script src="js/textProcessor.js"></script>
+<script src="js/contextDetector.js"></script>
+<script src="js/classifier.js"></script>
+<script src="js/quotationMatcher.js"></script>
+<script src="js/briefGenerator.js"></script>
+<script src="js/missingDetector.js"></script>
+<script src="js/analyzer.js"></script>
+<script src="js/questionGenerator.js"></script>
+<script src="js/answerProcessor.js"></script>
+<script src="js/briefUpdater.js"></script>
+<script src="js/finalBriefGenerator.js"></script>
+<script src="js/finalBriefUI.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/clarificationUI.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  // Mobile sidebar toggle
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+
+  if (menuBtn && sidebar && overlay) {
+    menuBtn.addEventListener('click', () => {
+      const isOpen = sidebar.classList.toggle('sidebar--open');
+      overlay.classList.toggle('active', isOpen);
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('sidebar--open');
+      overlay.classList.remove('active');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  // Disabled nav items should not navigate
+  document.querySelectorAll('.nav-item--disabled').forEach(btn => {
+    btn.addEventListener('click', e => e.preventDefault());
+  });
+</script>
+
+</body>
+</html>

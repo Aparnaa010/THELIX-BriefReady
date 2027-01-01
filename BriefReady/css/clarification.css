@@ -1,0 +1,530 @@
+/* ============================================================
+   clarification.css — Stage 2 Clarification Workspace styles
+   Extends the existing design system without overriding it.
+   ============================================================ */
+
+/* ── Clarification view shell ────────────────────────────────── */
+#view-clarification {
+  display: none;          /* hidden until activated by switchView */
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+#view-clarification.view--active {
+  display: flex;
+}
+
+/* ── Topbar ──────────────────────────────────────────────────── */
+.clar-topbar {
+  height: var(--topbar-height);
+  background: #ffffff;
+  border-bottom: 1px solid var(--grey-blue);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-6);
+  gap: var(--space-4);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.clar-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+/* ── Stage progress pills ─────────────────────────────────────── */
+.stage-progress-pills {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.stage-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+}
+
+.stage-pill--done {
+  background: var(--confirmed-bg);
+  color: var(--confirmed-color);
+  border-color: var(--confirmed-border);
+}
+
+.stage-pill--active {
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.stage-pill--future {
+  background: var(--grey-blue);
+  color: #94A3B8;
+}
+
+/* ── Empty / needs-analysis states ──────────────────────────── */
+.clar-empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-10);
+  text-align: center;
+}
+
+.clar-empty-icon {
+  font-size: 48px;
+  opacity: 0.6;
+}
+
+.clar-empty-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+.clar-empty-text {
+  font-size: 14px;
+  color: #64748B;
+  max-width: 380px;
+  line-height: 1.6;
+}
+
+/* ── Split layout ─────────────────────────────────────────────── */
+.clar-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Left panel ──────────────────────────────────────────────── */
+.clar-left {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--grey-blue);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.clar-left-header {
+  padding: var(--space-5) var(--space-6) var(--space-3);
+  border-bottom: 1px solid var(--grey-blue);
+  flex-shrink: 0;
+}
+
+.clar-left-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.clar-total-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  background: var(--cobalt-light);
+  color: var(--cobalt);
+}
+
+.clar-priority-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.priority-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+}
+
+.chip-high   { background: var(--missing-bg);   color: var(--missing-color);   border: 1px solid var(--missing-border); }
+.chip-medium { background: var(--unclear-bg);    color: var(--unclear-color);   border: 1px solid var(--unclear-border); }
+.chip-low    { background: var(--grey-blue);     color: #64748B;                border: 1px solid var(--grey-soft); }
+
+/* ── Progress bar ─────────────────────────────────────────────── */
+.clar-progress-section {
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--grey-blue);
+  flex-shrink: 0;
+}
+
+.clar-progress-bar-wrap {
+  height: 5px;
+  background: var(--grey-blue);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-2);
+}
+
+.clar-progress-bar {
+  height: 100%;
+  background: var(--cobalt);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-base);
+}
+
+.clar-progress-bar.bar-complete { background: var(--confirmed-color); }
+
+.clar-progress-stats {
+  font-size: 11.5px;
+  color: #64748B;
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.clar-progress-stats .stat-complete        { color: var(--confirmed-color); font-weight: 600; }
+.clar-progress-stats .stat-resolved        { color: var(--confirmed-color); }
+.clar-progress-stats .stat-needs-clarification { color: var(--unclear-color); }
+.clar-progress-stats .stat-skipped        { color: #94A3B8; }
+
+/* ── Questions list ───────────────────────────────────────────── */
+.clar-questions-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+  scrollbar-width: thin;
+  scrollbar-color: var(--grey-soft) transparent;
+}
+
+.clar-questions-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.clar-questions-list::-webkit-scrollbar-thumb {
+  background: var(--grey-soft);
+  border-radius: var(--radius-full);
+}
+
+/* ── Question card ────────────────────────────────────────────── */
+.clar-question-card {
+  border: 1.5px solid var(--grey-blue);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+  background: var(--off-white);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  overflow: hidden;
+}
+
+.clar-question-card:last-child { margin-bottom: 0; }
+
+/* Priority border accents */
+.priority-high   { border-left: 3px solid var(--missing-color); }
+.priority-medium { border-left: 3px solid var(--unclear-color); }
+.priority-low    { border-left: 3px solid var(--grey-mid); }
+
+/* Status-based card styling */
+.status-clear         { background: #ffffff; border-color: var(--confirmed-border); }
+.status-excluded      { background: var(--excluded-bg); border-color: var(--excluded-border); }
+.status-contradictory { background: var(--unclear-bg);  border-color: var(--unclear-border); }
+.status-incomplete    { background: #FFFBF0; border-color: #F6CF8A; }
+.status-ambiguous     { background: #FFFBF0; border-color: #F6CF8A; }
+.status-skipped       { background: #FAFBFD; border-color: var(--grey-blue); opacity: 0.75; }
+
+/* Card header */
+.qcard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  gap: var(--space-3);
+}
+
+.qcard-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.priority-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.badge-high   { background: var(--missing-bg);   color: var(--missing-color); }
+.badge-medium { background: var(--unclear-bg);   color: var(--unclear-color); }
+.badge-low    { background: var(--grey-blue);    color: #64748B; }
+
+.source-badge {
+  font-size: 10.5px;
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.finding-ref {
+  font-size: 10.5px;
+  color: var(--cobalt);
+  background: var(--cobalt-light);
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+}
+
+/* Status indicator */
+.qcard-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-unanswered    { background: var(--grey-mid); }
+.dot-clear         { background: var(--confirmed-color); }
+.dot-excluded      { background: var(--excluded-color); }
+.dot-contradictory { background: var(--unclear-color); }
+.dot-incomplete    { background: var(--unclear-color); }
+.dot-ambiguous     { background: var(--unclear-color); }
+.dot-skipped       { background: var(--grey-mid); }
+
+.status-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748B;
+}
+
+/* Card body */
+.qcard-body {
+  padding: 0 var(--space-4) var(--space-3);
+}
+
+.qcard-question {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.5;
+  margin-bottom: var(--space-2);
+}
+
+.qcard-why {
+  font-size: 12px;
+  color: #64748B;
+  line-height: 1.55;
+}
+
+/* Answer area */
+.qcard-answer-area {
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--grey-blue);
+  background: rgba(255,255,255,0.6);
+}
+
+.qcard-textarea {
+  width: 100%;
+  padding: var(--space-3);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--navy);
+  background: #ffffff;
+  border: 1.5px solid var(--grey-blue);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+  outline: none;
+  margin-top: var(--space-3);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.qcard-textarea:focus {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(49,94,247,0.10);
+}
+
+/* Feedback block */
+.qcard-feedback {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  line-height: 1.55;
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.qcard-feedback .feedback-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.qcard-feedback strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.qcard-feedback p {
+  margin-top: 3px;
+}
+
+.feedback-note {
+  font-size: 11.5px;
+  color: #64748B;
+  margin-top: var(--space-1) !important;
+}
+
+.feedback-followup {
+  font-size: 12px;
+  margin-top: var(--space-2) !important;
+}
+
+.feedback-success {
+  background: var(--confirmed-bg);
+  border: 1px solid var(--confirmed-border);
+  color: #065F46;
+}
+
+.feedback-excluded {
+  background: var(--excluded-bg);
+  border: 1px solid var(--excluded-border);
+  color: #4C1D95;
+}
+
+.feedback-contradiction {
+  background: var(--unclear-bg);
+  border: 1px solid var(--unclear-border);
+  color: #78350F;
+}
+
+.feedback-incomplete {
+  background: #FFFBF0;
+  border: 1px solid var(--unclear-border);
+  color: #78350F;
+}
+
+.feedback-ambiguous {
+  background: #FFFBF0;
+  border: 1px solid var(--unclear-border);
+  color: #78350F;
+}
+
+.feedback-skipped {
+  background: #F8FAFC;
+  border: 1px solid var(--grey-blue);
+  color: #94A3B8;
+  font-size: 12px;
+  align-items: center;
+}
+
+/* Card controls */
+.qcard-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* ── Action row ───────────────────────────────────────────────── */
+.clar-actions {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--grey-blue);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+/* ── Right panel — brief preview ─────────────────────────────── */
+.clar-right {
+  display: flex;
+  flex-direction: column;
+  background: var(--off-white);
+  overflow: hidden;
+}
+
+.clar-right-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--grey-blue);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.clar-brief-wrapper {
+  flex: 1;
+  padding: var(--space-4) var(--space-5);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.clar-brief-editor {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .clar-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    overflow: visible;
+  }
+
+  .clar-left {
+    border-right: none;
+    border-bottom: 1px solid var(--grey-blue);
+    max-height: 560px;
+  }
+
+  .clar-right {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 767px) {
+  .clar-topbar {
+    padding: 0 var(--space-4);
+  }
+
+  .stage-progress-pills {
+    display: none;
+  }
+
+  .clar-left-header {
+    padding: var(--space-4);
+  }
+
+  .clar-questions-list {
+    padding: var(--space-3);
+  }
+
+  .clar-actions {
+    padding: var(--space-3);
+    flex-wrap: wrap;
+  }
+}

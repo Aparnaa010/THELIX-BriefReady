@@ -1,0 +1,585 @@
+/* ============================================================
+   finalbrief.css — Stage 3 Final Brief Workspace styles
+   THILIX BriefReady — Understand. Clarify. Create.
+   Uses existing CSS variables from style.css
+   ============================================================ */
+
+/* ── View shell ─────────────────────────────────────────────── */
+#view-finalise {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+#view-finalise.view--active {
+  display: flex;
+}
+
+/* ── Topbar ──────────────────────────────────────────────────── */
+.finalbrief-topbar {
+  height: var(--topbar-height);
+  background: #ffffff;
+  border-bottom: 1px solid var(--grey-blue);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-6);
+  gap: var(--space-4);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.finalbrief-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+/* ── Action bar ──────────────────────────────────────────────── */
+.finalbrief-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-6);
+  background: var(--off-white);
+  border-bottom: 1px solid var(--grey-blue);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.finalbrief-actions-left,
+.finalbrief-actions-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* ── Readiness banner ────────────────────────────────────────── */
+.readiness-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+  flex-shrink: 0;
+  border-bottom: 1px solid transparent;
+}
+
+.readiness-ready {
+  background: var(--confirmed-bg);
+  border-color: var(--confirmed-border);
+}
+
+.readiness-needs_review {
+  background: var(--unclear-bg);
+  border-color: var(--unclear-border);
+}
+
+.readiness-incomplete {
+  background: var(--missing-bg);
+  border-color: var(--missing-border);
+}
+
+.readiness-icon {
+  font-size: 17px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.readiness-ready .readiness-icon    { color: var(--confirmed-color); }
+.readiness-needs_review .readiness-icon { color: var(--unclear-color); }
+.readiness-incomplete .readiness-icon  { color: var(--missing-color); }
+
+.readiness-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.readiness-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.readiness-ready .readiness-label       { color: var(--confirmed-color); }
+.readiness-needs_review .readiness-label { color: var(--unclear-color); }
+.readiness-incomplete .readiness-label   { color: var(--missing-color); }
+
+.readiness-reasons {
+  margin: 0;
+  padding-left: var(--space-4);
+  list-style: disc;
+}
+
+.readiness-reasons li {
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* ── Split layout ────────────────────────────────────────────── */
+.finalbrief-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Document preview panel (left) ──────────────────────────── */
+.finalbrief-doc-panel {
+  overflow-y: auto;
+  border-right: 1px solid var(--grey-blue);
+  background: var(--off-white);
+  padding: var(--space-6);
+}
+
+.finalbrief-doc {
+  background: #ffffff;
+  border: 1px solid var(--grey-blue);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8) var(--space-10);
+  max-width: 760px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Document header ─────────────────────────────────────────── */
+.doc-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: var(--space-3);
+}
+
+.doc-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.doc-meta-item {
+  font-size: 12px;
+  color: #64748B;
+}
+
+.doc-meta-sep {
+  font-size: 12px;
+  color: var(--grey-mid);
+}
+
+.readiness-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+}
+
+.readiness-badge--ready {
+  background: var(--confirmed-bg);
+  color: var(--confirmed-color);
+  border-color: var(--confirmed-border);
+}
+
+.readiness-badge--needs_review {
+  background: var(--unclear-bg);
+  color: var(--unclear-color);
+  border-color: var(--unclear-border);
+}
+
+.readiness-badge--incomplete {
+  background: var(--missing-bg);
+  color: var(--missing-color);
+  border-color: var(--missing-border);
+}
+
+.doc-summary {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.65;
+  margin-bottom: var(--space-4);
+}
+
+.doc-divider {
+  border: none;
+  border-top: 1px solid var(--grey-blue);
+  margin: var(--space-5) 0;
+}
+
+/* ── Document sections ───────────────────────────────────────── */
+.doc-section {
+  margin-bottom: 28px;
+}
+
+.doc-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cobalt);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-left: 3px solid var(--cobalt);
+  padding-left: var(--space-3);
+  margin-bottom: var(--space-4);
+  line-height: 1.2;
+}
+
+.doc-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ── Document items ──────────────────────────────────────────── */
+.doc-item {
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid var(--grey-blue);
+  border-radius: var(--radius-md);
+  background: var(--off-white);
+  transition: border-color var(--transition-fast);
+}
+
+.doc-item:hover {
+  border-color: var(--grey-mid);
+}
+
+.item-confirmed {
+  border-left: 3px solid var(--confirmed-color);
+}
+
+.item-unclear {
+  border-left: 3px solid var(--unclear-color);
+}
+
+.item-missing {
+  border-left: 3px solid var(--missing-color);
+}
+
+.item-excluded {
+  border-left: 3px solid var(--excluded-color);
+}
+
+.item-contradictory {
+  border-left: 3px solid var(--missing-color);
+}
+
+.doc-item-label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-1);
+}
+
+.doc-item-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.doc-item-value {
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── Source badges ───────────────────────────────────────────── */
+.source-badge {
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.source-badge-original {
+  background: rgba(16, 29, 54, 0.07);
+  color: var(--navy-mid);
+  border: 1px solid rgba(16, 29, 54, 0.12);
+}
+
+.source-badge-clarification {
+  background: var(--cobalt-light);
+  color: var(--cobalt);
+  border: 1px solid rgba(49, 94, 247, 0.2);
+}
+
+.source-badge-pending {
+  background: var(--unclear-bg);
+  color: var(--unclear-color);
+  border: 1px solid var(--unclear-border);
+}
+
+/* ── Source quote block ──────────────────────────────────────── */
+.source-quote-block {
+  margin-top: var(--space-2);
+}
+
+.source-quote-toggle {
+  font-size: 11px;
+  font-weight: 500;
+  color: #94A3B8;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+  transition: color var(--transition-fast);
+}
+
+.source-quote-toggle:hover {
+  color: var(--cobalt);
+}
+
+.quote-toggle-icon {
+  font-size: 12px;
+  line-height: 1;
+  display: inline-block;
+}
+
+.source-quote-body {
+  font-size: 12px;
+  color: var(--navy);
+  font-style: italic;
+  line-height: 1.6;
+  border-left: 2px solid var(--cobalt);
+  padding-left: var(--space-3);
+  margin: var(--space-1) 0 0 0;
+}
+
+/* ── Contradiction card ──────────────────────────────────────── */
+.contradiction-card {
+  border: 1.5px solid var(--missing-color) !important;
+  background: var(--missing-bg) !important;
+  border-left: 4px solid var(--missing-color) !important;
+}
+
+.contradiction-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.contradiction-icon {
+  font-size: 14px;
+  color: var(--missing-color);
+  flex-shrink: 0;
+}
+
+/* ── Pending items ───────────────────────────────────────────── */
+.pending-item {
+  border-left: 3px solid var(--unclear-color) !important;
+  background: var(--unclear-bg) !important;
+  border-color: var(--unclear-border) !important;
+}
+
+.pending-item.item-missing {
+  border-left-color: var(--missing-color) !important;
+  background: var(--missing-bg) !important;
+  border-color: var(--missing-border) !important;
+}
+
+/* ── Excluded items ──────────────────────────────────────────── */
+.excluded-item {
+  opacity: 0.85;
+}
+
+.excl-badge {
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: var(--excluded-bg);
+  color: var(--excluded-color);
+  border: 1px solid var(--excluded-border);
+  white-space: nowrap;
+}
+
+/* ── Deliverables checklist ──────────────────────────────────── */
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.checklist-check {
+  font-size: 13px;
+  color: var(--confirmed-color);
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-weight: 700;
+}
+
+.checklist-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Document footer ─────────────────────────────────────────── */
+.doc-footer {
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--grey-blue);
+  text-align: center;
+}
+
+.doc-footer p {
+  font-size: 11px;
+  color: #94A3B8;
+  line-height: 1.6;
+}
+
+.doc-footer strong {
+  color: var(--cobalt);
+}
+
+/* ── Plain-text editor panel (right) ─────────────────────────── */
+.finalbrief-editor-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.finalbrief-editor-wrapper {
+  flex: 1;
+  padding: var(--space-4) var(--space-5);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.finalbrief-textarea {
+  flex: 1;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--navy);
+  background: var(--off-white);
+  border: 1.5px solid var(--grey-blue);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  resize: none;
+  outline: none;
+  transition: border-color var(--transition-fast);
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+  min-height: 400px;
+}
+
+.finalbrief-textarea:focus {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(49, 94, 247, 0.08);
+}
+
+/* ── Print styles ─────────────────────────────────────────────── */
+@media print {
+  .sidebar,
+  .finalbrief-topbar,
+  .finalbrief-actions,
+  .readiness-banner,
+  .finalbrief-editor-panel,
+  .stage-progress-pills,
+  .nav-item,
+  .mobile-menu-btn {
+    display: none !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+  }
+
+  #view-finalise {
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .finalbrief-split {
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .finalbrief-doc-panel {
+    overflow: visible !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  .finalbrief-doc {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 20px !important;
+    max-width: 100% !important;
+  }
+
+  .doc-section {
+    page-break-inside: avoid;
+  }
+
+  .source-quote-body {
+    display: block !important;
+  }
+}
+
+/* ── Responsive: tablet ──────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .finalbrief-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    overflow: visible;
+  }
+
+  .finalbrief-doc-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--grey-blue);
+    max-height: 600px;
+  }
+
+  .finalbrief-editor-panel {
+    min-height: 350px;
+  }
+}
+
+/* ── Responsive: mobile ──────────────────────────────────────── */
+@media (max-width: 767px) {
+  .finalbrief-topbar {
+    padding: 0 var(--space-4);
+  }
+
+  .finalbrief-actions {
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .readiness-banner {
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .finalbrief-doc {
+    padding: var(--space-5);
+  }
+
+  .finalbrief-doc-panel {
+    padding: var(--space-3);
+  }
+
+  .finalbrief-editor-wrapper {
+    padding: var(--space-3);
+  }
+}
