@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Static HTML, CSS and JavaScript: nothing to install or compile, so there is no
+# build command. The site's files live in BriefReady/, not at the repository root.
+[build]
+  publish = "BriefReady"
